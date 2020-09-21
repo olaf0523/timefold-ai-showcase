@@ -29,36 +29,14 @@ import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
+import io.quarkus.hibernate.orm.rest.data.panache.PanacheRepositoryResource;
+import io.quarkus.rest.data.panache.ResourceProperties;
 import org.acme.schooltimetabling.domain.Lesson;
 
 import io.quarkus.panache.common.Sort;
+import org.acme.schooltimetabling.persistence.LessonRepository;
 
-@Path("/lessons")
-@Produces(MediaType.APPLICATION_JSON)
-@Consumes(MediaType.APPLICATION_JSON)
-@Transactional
-public class LessonResource {
-
-    @GET
-    public List<Lesson> getAllLessons() {
-        return Lesson.listAll(Sort.by("subject").and("teacher").and("studentGroup").and("id"));
-    }
-
-    @POST
-    public Response add(Lesson lesson) {
-        Lesson.persist(lesson);
-        return Response.accepted(lesson).build();
-    }
-
-    @DELETE
-    @Path("{lessonId}")
-    public Response delete(@PathParam("lessonId") Long lessonId) {
-        Lesson lesson = Lesson.findById(lessonId);
-        if (lesson == null) {
-            return Response.status(Response.Status.NOT_FOUND).build();
-        }
-        lesson.delete();
-        return Response.status(Response.Status.OK).build();
-    }
+@ResourceProperties(path = "lessons")
+public interface LessonResource extends PanacheRepositoryResource<LessonRepository, Lesson, Long> {
 
 }
