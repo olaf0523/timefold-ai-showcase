@@ -16,46 +16,12 @@
 
 package org.acme.maintenancescheduling.rest;
 
-import io.quarkus.panache.common.Sort;
+import io.quarkus.hibernate.orm.rest.data.panache.PanacheRepositoryResource;
+import io.quarkus.rest.data.panache.ResourceProperties;
 import org.acme.maintenancescheduling.domain.MaintainableUnit;
+import org.acme.maintenancescheduling.persistence.MaintainableUnitRepository;
 
-import javax.transaction.Transactional;
-import javax.ws.rs.Consumes;
-import javax.ws.rs.DELETE;
-import javax.ws.rs.GET;
-import javax.ws.rs.POST;
-import javax.ws.rs.Path;
-import javax.ws.rs.PathParam;
-import javax.ws.rs.Produces;
-import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.Response;
-import java.util.List;
+@ResourceProperties(path = "units")
+public interface MaintainableUnitResource extends PanacheRepositoryResource<MaintainableUnitRepository, MaintainableUnit, Long> {
 
-@Path("/units")
-@Produces(MediaType.APPLICATION_JSON)
-@Consumes(MediaType.APPLICATION_JSON)
-@Transactional
-public class MaintainableUnitResource {
-
-    @GET
-    public List<MaintainableUnit> getAllUnits() {
-        return MaintainableUnit.listAll(Sort.by("unitName").and("id"));
-    }
-
-    @POST
-    public Response add(MaintainableUnit unit) {
-        MaintainableUnit.persist(unit);
-        return Response.accepted(unit).build();
-    }
-
-    @DELETE
-    @Path("{unitId}")
-    public Response delete(@PathParam("unitId") Long unitId) {
-        MaintainableUnit unit = MaintainableUnit.findById(unitId);
-        if (unit == null) {
-            return Response.status(Response.Status.NOT_FOUND).build();
-        }
-        unit.delete();
-        return Response.status(Response.Status.OK).build();
-    }
 }
