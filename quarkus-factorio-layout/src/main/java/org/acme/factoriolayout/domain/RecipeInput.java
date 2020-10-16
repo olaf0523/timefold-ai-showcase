@@ -16,10 +16,16 @@
 
 package org.acme.factoriolayout.domain;
 
+import com.fasterxml.jackson.annotation.JsonIdentityReference;
+
 public class RecipeInput {
 
+    @JsonIdentityReference(alwaysAsId = true)
     private Recipe recipe;
     private long amountMillis;
+
+    // No-arg constructor required for Jackson
+    public RecipeInput() {}
 
     public RecipeInput(Recipe recipe, long amountMillis) {
         this.recipe = recipe;
