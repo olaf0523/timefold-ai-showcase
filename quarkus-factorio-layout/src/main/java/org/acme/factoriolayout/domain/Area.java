@@ -16,6 +16,8 @@
 
 package org.acme.factoriolayout.domain;
 
+import org.optaplanner.core.api.domain.lookup.PlanningId;
+
 public class Area {
 
     private int x;
@@ -40,6 +42,11 @@ public class Area {
 
     public int getY() {
         return y;
+    }
+
+    @PlanningId
+    public String getId() {
+        return  x + "-" + y;
     }
 
 }
