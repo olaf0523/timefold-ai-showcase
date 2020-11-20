@@ -140,9 +140,9 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>${surefire-plugin.version}</version>
         <configuration>
-          <systemProperties>
+          <systemPropertyVariables>
             <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
-          </systemProperties>
+          </systemPropertyVariables>
         </configuration>
       </plugin>
     </plugins>
@@ -179,6 +179,8 @@
       </build>
       <properties>
         <quarkus.package.type>native</quarkus.package.type>
+        <!-- To allow application.properties to avoid using the in-memory database for native builds. -->
+        <quarkus.profile>native</quarkus.profile>
       </properties>
     </profile>
   </profiles>
