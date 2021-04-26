@@ -18,28 +18,18 @@ package org.acme.vaccinationscheduler.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-import static java.lang.Math.ceil;
-import static java.lang.Math.sqrt;
-
 @JsonFormat(shape = JsonFormat.Shape.ARRAY)
 public class Location {
 
-    // Approximate Metric Equivalents for Degrees. At the equator for longitude and for latitude anywhere,
-    // the following approximations are valid: 1° = 111 km (or 60 nautical miles) 0.1° = 11.1 km.
-    public static final double METERS_PER_DEGREE = 111_000;
+    public double latitude;
+    public double longitude;
 
-    public final double latitude;
-    public final double longitude;
+    // No-arg constructor required for Jackson
+    public Location() {}
 
     public Location(double latitude, double longitude) {
         this.latitude = latitude;
         this.longitude = longitude;
-    }
-
-    public long getDistanceTo(Location other) {
-        double latitudeDiff = other.latitude - this.latitude;
-        double longitudeDiff = other.longitude - this.longitude;
-        return (long) ceil(sqrt(latitudeDiff * latitudeDiff + longitudeDiff * longitudeDiff) * METERS_PER_DEGREE);
     }
 
     @Override
